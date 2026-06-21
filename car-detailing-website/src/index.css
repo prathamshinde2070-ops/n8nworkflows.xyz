@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  --color-ink: #07070a;
+  --color-charcoal: #0f0f13;
+  --color-graphite: #16161c;
+  --color-ash: #2a2a33;
+  --color-smoke: #8a8a96;
+  --color-mist: #c7c7d1;
+
+  --color-ember: #ff3b30;
+  --color-ember-light: #ff7a5c;
+  --color-amber: #ffb648;
+  --color-electric: #29e0ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-ember), var(--color-amber));
+  border-radius: 10px;
+}
+
+.text-gradient {
+  background: linear-gradient(95deg, var(--color-ember) 0%, var(--color-amber) 50%, var(--color-ember-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-electric {
+  background: linear-gradient(95deg, var(--color-electric) 0%, var(--color-mist) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.noise-mask {
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, black 0%, transparent 100%);
+}
+
+.glow-ember {
+  box-shadow: 0 0 80px -10px rgba(255, 59, 48, 0.55);
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.btn-shine:hover::after {
+  left: 150%;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.speed-lines {
+  background: repeating-linear-gradient(
+    100deg,
+    transparent 0px,
+    transparent 38px,
+    rgba(255, 255, 255, 0.035) 39px,
+    rgba(255, 255, 255, 0.035) 41px
+  );
+}
